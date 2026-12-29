@@ -307,6 +307,37 @@ footer p { max-width:760px; }
   .end img { width:96px; height:96px; }
   footer { margin-top:72px; }
 }
+
+/* ── 히어로 3D 일정표 (assets/hero3d.js가 WebGL2를 켰을 때만 .has-3d) ── */
+.hero { position:relative; }
+.hero.has-3d .stage { min-height:600px; }
+.hero.has-3d .stage .phone { display:none; }
+.s3d { position:absolute; inset:-20px -60px 0 -40px; pointer-events:none; }
+.s3d canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 7%); mask-image:linear-gradient(90deg, transparent 0, #000 7%); }
+.s3d-l { position:absolute; left:0; top:0; padding:3px 9px; border-radius:10px; background:rgba(255,255,255,.9); box-shadow:0 1px 3px rgba(23,27,34,.08);
+  font-size:13px; line-height:18px; font-weight:700; color:var(--ink2); white-space:nowrap; will-change:transform; }
+.s3d-due { color:var(--late); background:var(--late-w); }
+.s3d-kpi { position:absolute; right:56px; top:28px; min-width:150px; padding:14px 18px 14px; border-radius:20px; background:rgba(255,255,255,.94); box-shadow:var(--lift); }
+.s3d-kpi small { display:block; font-size:13px; font-weight:650; color:var(--mute); }
+.s3d-kpi b { display:flex; align-items:baseline; gap:3px; font-size:32px; line-height:38px; font-weight:800; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+.s3d-kpi b i { font-style:normal; font-size:15px; font-weight:700; letter-spacing:0; color:var(--ink2); }
+.s3d-kpi em { display:inline-block; margin-top:4px; padding:2px 8px; border-radius:8px; font-style:normal; font-size:13px; font-weight:750;
+  color:var(--ok); background:var(--ok-w); opacity:0; transform:translateY(4px); transition:opacity .3s, transform .3s var(--ease); }
+.s3d-kpi.on em { opacity:1; transform:none; }
+.hero.has-3d .bubble { top:auto; bottom:40px; left:0; z-index:2; }
+.hero.has-3d .bubble img { transition:opacity .2s; }
+.hero.has-3d .ask-float { top:40px; left:0; z-index:2; }
+@media (max-width: 1100px) { .s3d { right:-20px; } }
+@media (max-width: 860px) {
+  .hero.has-3d .stage { min-height:0; height:400px; padding:0; margin:0 calc(var(--pad) * -1); }
+  .s3d { inset:0; }
+  .s3d canvas { -webkit-mask-image:none; mask-image:none; }
+  .s3d-l { font-size:11px; line-height:15px; padding:2px 7px; }
+  .s3d-kpi { left:var(--pad); right:auto; top:0; min-width:0; padding:10px 14px; border-radius:16px; }
+  .s3d-kpi b { font-size:24px; line-height:30px; }
+  .hero.has-3d .bubble { bottom:6px; left:auto; right:var(--pad); }
+}
 </style>
 </head>
 <body>
@@ -607,5 +638,13 @@ footer p { max-width:760px; }
     document.querySelectorAll(".slide").forEach(function (el) { io.observe(el); });
   })();
 </script>
+<!-- 히어로 3D 일정표: three.js r188 (jsDelivr 고정 버전). 실패하면 정적 히어로가 그대로 남는다 -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="assets/hero3d.js"></script>
 </body>
 </html>
