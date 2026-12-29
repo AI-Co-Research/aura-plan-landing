@@ -5,4 +5,4 @@
 - 주소: https://ai-co-research.github.io/aura-plan-landing/
 - 글꼴: Pretendard (SIL Open Font License 1.1, https://github.com/orioncactus/pretendard)
   - 라이선스 전문: [assets/OFL.txt](assets/OFL.txt)
-  - `assets/PretendardVariable.woff2`는 페이지에 쓰는 글자와 KS X 1001 한글 2,350자만 남긴 서브셋이에요.
+  - 글꼴 파일은 저장소에 넣지 않고, 제작자가 제공하는 jsDelivr 공식 dynamic subset(v1.3.9)으로 불러와요.
