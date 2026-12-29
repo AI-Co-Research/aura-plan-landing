@@ -47,13 +47,13 @@ async function start() {
   const css = getComputedStyle(document.documentElement);
   const cv = (name, fb) => (css.getPropertyValue(name).trim() || fb);
   const C = {
-    acc: new THREE.Color(cv('--acc', '#2457d6')),
-    acc2: new THREE.Color(cv('--acc2', '#9db4ee')),
+    acc: new THREE.Color(cv('--job', cv('--acc', '#2457d6'))),
+    acc2: new THREE.Color(cv('--job2', cv('--acc2', '#9db4ee'))),
     hot: new THREE.Color(cv('--hot', '#f26a1b')),
     fix: new THREE.Color(cv('--fix', '#1e9e66')),
     late: new THREE.Color(cv('--late', '#b34700')),
-    lane: new THREE.Color('#eef1f5'),
-    body: new THREE.Color('#e4e9f2'),
+    lane: new THREE.Color(cv('--lane', '#eef1f5')),
+    body: new THREE.Color(cv('--body', '#e4e9f2')),
     glass: new THREE.Color('#3d6fe3'),
   };
 

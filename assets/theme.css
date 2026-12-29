@@ -1,0 +1,23 @@
+/* 관제실 배경: 어두운 남회색 바탕, 경고등 노랑 버튼 */
+html[data-theme] body { background:var(--page); }
+html[data-theme] section.g { background:var(--page2); }
+html[data-theme] .notice { background:var(--page2); }
+html[data-theme] .hero { background:var(--hero); }
+/* 바닥 격자: 공장 바닥 구획선 */
+html[data-theme] .hero, html[data-theme] section.g { background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px), var(--fill, none); background-size:48px 48px, 48px 48px, auto; background-position:center top; }
+html[data-theme] .top { background:var(--topbg); }
+
+html[data-theme=control] { color-scheme:dark; --page:#141a21; --page2:#1a222b; --hero:#11171e; --topbg:rgba(17,23,30,.88); --grid:rgba(150,180,210,.055);
+  --bg:#212b36; --ground:#1a222b; --soft:#2a3542; --line:#364352; --edge:#7d8b9b; --ink:#eef2f6; --ink2:#c3ccd6; --mute:#9aa7b5; --key:#334050;
+  --acc:#7ea6ff; --acc-w:#223458; --acc2:#5674b8; --late:#ff9a57; --late-w:#46291a; --hot:#ff8433; --ok:#5fd6a0; --ok-w:#17382b; --fix:#35b97f; --hold:#cbbcff; --hold-w:#372d5c;
+  --lift:0 1px 0 rgba(255,255,255,.05) inset, 0 10px 28px rgba(0,0,0,.32); --lane:#2b3744; --body:#8595a8; --job:#4f82f7; --job2:#9dbbff; }
+
+/* 어두운 화면에서 --ink를 바탕으로 쓰던 곳 */
+html[data-theme=control] .btn.go { background:#ffb638; color:#141a21; } html[data-theme=control] .btn.go:hover { background:#ffc65f; } html[data-theme=control] .btn:not(.go):not(.off):hover { background:#3d4c5e; }
+html[data-theme=control] .ask-float { background:#eef2f6; color:#141a21; }
+html[data-theme=control] .st .nd { color:#141a21; } html[data-theme=control] .st.todo .nd { color:var(--mute); }
+html[data-theme=control] .st.gate .stc { box-shadow:inset 0 0 0 2px #ffb638; } html[data-theme=control] .st.gate .nd { background:#ffb638; box-shadow:0 0 0 6px rgba(255,182,56,.18); }
+html[data-theme=control] .pilot { background:#2a3542; } html[data-theme=control] .pilot .btn.off { color:#c3ccd6; } html[data-theme=control] .pilot ol li i { color:#141a21; }
+html[data-theme=control] .phone { background:#05080b; box-shadow:0 0 0 1px #3b4857, 0 40px 80px rgba(0,0,0,.5); }
+html[data-theme=control] .s3d-l, html[data-theme=control] .s3d-kpi { background:rgba(33,43,54,.94); } html[data-theme=control] .s3d-due { background:var(--late-w); }
+html[data-theme=control] .ci .pt { box-shadow:0 0 0 3px #212b36; }
