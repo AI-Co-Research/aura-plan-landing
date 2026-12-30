@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AURA-Plan — 생산 일정, 에이전트에게 물어보세요 (랜딩 시안)</title>
+<title>AURA-Plan — 생산 일정, 에이전트에게 물어보세요</title>
 <meta name="description" content="AURA-Plan은 생산 일정을 바꾸기 전에 합성 데이터로 먼저 실험해 보는 연구 에이전트예요. 팀 AURA.">
 <link rel="canonical" href="https://ai-co-research.github.io/aura-plan-landing/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 토큰: 앱 src/style.css · 시안 C+B assets/sian.css 값을 그대로 씀 */
+/* 토큰: 앱 src/style.css 값을 그대로 씀 */
 :root { --bg:#fff; --ground:#f5f6f8; --soft:#f3f5f8; --line:#e3e7ed; --edge:#7f8998; --ink:#171b22; --ink2:#454d5a; --mute:#5a6372;
   --acc:#2457d6; --acc-w:#eaf0fe; --acc2:#9db4ee; --late:#b34700; --late-w:#fff1e8; --hot:#f26a1b; --ok:#0b6b43; --ok-w:#e5f5ec; --fix:#1e9e66;
   --hold:#5b3db5; --hold-w:#f0ecfc; --key:#e9ecf1;
@@ -44,7 +44,6 @@ svg.s { width:16px; height:16px; }
 .btn.go:hover { background:#000; } .btn:not(.go):hover { background:#dfe3ea; }
 .btn.sm { height:44px; padding:0 18px; font-size:15px; border-radius:22px; }
 .btns { display:flex; flex-wrap:wrap; gap:10px; }
-.btn.off, .btn.off:hover { background:var(--soft); color:var(--mute); box-shadow:inset 0 0 0 1px var(--line); cursor:not-allowed; pointer-events:none; }
 
 /* ── 상단 ── */
 .top { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.88); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line); }
@@ -219,24 +218,13 @@ main { overflow-x:clip; } /* 들어오기 전 카드가 오른쪽으로 밀려 �
 .fcol li svg { margin-top:1px; color:var(--fix); }
 .fcol.not li svg { color:var(--mute); }
 .fcol li b { color:var(--ink); }
-.pilot { margin-top:16px; display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center; padding:36px; border-radius:28px; background:var(--ink); color:#fff; }
+.pilot { margin-top:16px; padding:36px; border-radius:28px; background:var(--ink); color:#fff; }
 .pilot .h3 { font-size:26px; line-height:36px; }
 .pilot ol { display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
 .pilot ol li { display:flex; align-items:center; gap:10px; padding:10px 16px 10px 10px; border-radius:16px; background:rgba(255,255,255,.08); font-size:15px; line-height:22px; color:#dfe4ec; }
 .pilot ol li i { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#fff; color:var(--ink); font-style:normal; font-weight:780; font-size:14px; flex:none; }
-.pilot .ph { background:#3a2f63; color:#d9ccff; }
-.pilot .btn { background:#fff; color:var(--ink); }
-.pilot .btn.off { background:rgba(255,255,255,.1); color:#aab4c4; box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); }
-.pilot .side { text-align:center; } .pilot .side small { display:block; margin-top:10px; font-size:13px; color:#aab4c4; }
 
-/* ── 7. 팀 ── */
-.tm { padding-bottom:0; }
-.members { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:36px; }
-.members li { display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:24px; border-radius:24px; background:var(--soft); }
-.members .av { width:56px; height:56px; border-radius:50%; background:var(--key); margin-bottom:10px; }
-.members b { font-size:18px; line-height:26px; } .members small { font-size:14px; color:var(--mute); }
-
-/* ── 8. 마무리 ── */
+/* ── 7. 마무리 ── */
 .end { padding:120px 0 0; text-align:center; }
 .end img { width:120px; height:120px; margin:0 auto; }
 .end .h2 { margin-top:16px; }
@@ -298,11 +286,9 @@ footer p { max-width:760px; }
   .log table { font-size:14px; } .log th:nth-child(3), .log td:nth-child(3) { display:none; }
   .fac { grid-template-columns:1fr; margin-top:36px; gap:12px; }
   .fcol { padding:24px 20px; }
-  .pilot { grid-template-columns:1fr; padding:28px 22px; gap:20px; }
+  .pilot { padding:28px 22px; }
   .pilot .h3 { font-size:22px; line-height:31px; }
   .pilot ol { flex-direction:column; }
-  .pilot .btn { width:100%; }
-  .members { grid-template-columns:1fr 1fr; gap:10px; margin-top:24px; } .members li { padding:18px; }
   .end { padding-top:72px; }
   .end img { width:96px; height:96px; }
   footer { margin-top:72px; }
@@ -350,7 +336,7 @@ footer p { max-width:760px; }
     <nav aria-label="페이지 안 이동">
       <a href="#problem">문제</a><a href="#how">작동 방식</a><a href="#result">결과 예시</a><a href="#trust">믿을 수 있는 이유</a><a href="#factory">공장 도입</a>
     </nav>
-    <a class="btn sm off" aria-disabled="true">앱 열기 · 준비 중</a>
+    <a class="btn sm" href="#how">데모 보기</a>
   </div>
 </header>
 <p class="notice"><b>합성 데이터로 계산해요.</b> 이 페이지의 모든 숫자는 합성 데이터 예시이고, 실제 현장 작업 순서는 바뀌지 않아요.</p>
@@ -389,7 +375,7 @@ footer p { max-width:760px; }
       </a>
       <a class="path f" href="#factory">
         <span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 20V10l5 3V10l5 3V6l8 4v10zM3 20h18"/></svg></span>
-        <span><small>생산 관리자라면</small><b>공장에 도입 문의</b><p>지금 되는 것과 아직 없는 것부터 솔직하게 알려 드려요</p></span>
+        <span><small>생산 관리자라면</small><b>공장 도입 안내</b><p>지금 되는 것과 아직 없는 것부터 솔직하게 알려 드려요</p></span>
         <svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -462,7 +448,7 @@ footer p { max-width:760px; }
       <aside>
         <figure>
           <div class="phone"><img src="assets/s2b-running.png" width="780" height="1688" loading="lazy" alt="실험 실행 중 화면. 5단계 타임라인과 12/40회 진행 칸 (합성 데이터)"></div>
-          <figcaption>앱의 실험 화면 · 시안 C+B<br>합성 데이터 예시</figcaption>
+          <figcaption>앱의 실험 화면 예시<br>합성 데이터 예시</figcaption>
         </figure>
       </aside>
     </div>
@@ -501,7 +487,7 @@ footer p { max-width:760px; }
       </div>
       <figure>
         <div class="phone"><img src="assets/s3-result.png" width="780" height="1688" loading="lazy" alt="실험 결과 화면. 채택, 총 납기 지연 36.7% 감소, 신뢰 막대와 근거 칩 (합성 데이터)"></div>
-        <figcaption>앱의 결과 화면 · 시안 C+B<br>합성 데이터 예시</figcaption>
+        <figcaption>앱의 결과 화면 예시<br>합성 데이터 예시</figcaption>
       </figure>
     </div>
   </div>
@@ -553,7 +539,7 @@ footer p { max-width:760px; }
 <!-- ───────── 6. 공장 ───────── -->
 <section class="g" id="factory" aria-labelledby="fac-t">
   <div class="wrap">
-    <p class="ey" style="color:var(--ok)">공장에 도입 문의</p>
+    <p class="ey" style="color:var(--ok)">공장 도입 안내</p>
     <h2 class="h2" id="fac-t">먼저 작게,<br>합성 데이터로 둘러보세요</h2>
     <p class="lead">AURA-Plan은 아직 연구 단계예요. 지금 되는 것과 아직 없는 것을 그대로 적었어요.</p>
     <div class="fac">
@@ -578,50 +564,32 @@ footer p { max-width:760px; }
     </div>
     <div class="pilot">
       <div>
-        <h3 class="h3">파일럿은 함께 정해요 <span class="ph">가안 · 팀 확인 필요</span></h3>
+        <h3 class="h3">파일럿은 함께 정해요</h3>
         <ol>
           <li><i>1</i>합성 데이터 데모로 화면을 같이 둘러봐요</li>
           <li><i>2</i>공장에서 궁금한 질문을 들어요</li>
           <li><i>3</i>범위와 데이터 조건을 함께 정해요</li>
         </ol>
       </div>
-      <div class="side">
-        <a class="btn off" aria-disabled="true">도입 문의 · 준비 중</a>
-        <small>연락처 준비 중 <span class="ph">자리표시</span></small>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- ───────── 7. 팀 ───────── -->
-<section id="team" class="tm" aria-labelledby="team-t" hidden>
-  <div class="wrap">
-    <p class="ey">만든 사람들</p>
-    <h2 class="h2" id="team-t">팀 AURA</h2>
-    <ul class="members">
-      <li><span class="av" aria-hidden="true"></span><b>이름</b><small>역할 <span class="ph">자리표시</span></small></li>
-      <li><span class="av" aria-hidden="true"></span><b>이름</b><small>역할 <span class="ph">자리표시</span></small></li>
-      <li><span class="av" aria-hidden="true"></span><b>이름</b><small>역할 <span class="ph">자리표시</span></small></li>
-      <li><span class="av" aria-hidden="true"></span><b>이름</b><small>역할 <span class="ph">자리표시</span></small></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ───────── 8. 마무리 ───────── -->
+<!-- ───────── 7. 마무리 ───────── -->
 <section class="end" aria-labelledby="end-t">
   <div class="wrap">
     <img src="assets/happy-still.webp" alt="" width="288" height="288" loading="lazy">
     <h2 class="h2" id="end-t">질문 하나로 시작해요</h2>
     <p class="lead">합성 데이터라서 마음껏 물어봐도 현장은 그대로예요.</p>
     <div class="btns">
-      <a class="btn off" aria-disabled="true">앱 열기 · 준비 중</a>
-      <a class="btn" href="#factory">도입 문의</a>
+      <a class="btn go" href="#how">데모 보기</a>
+      <a class="btn" href="#factory">도입 안내</a>
     </div>
   </div>
   <footer>
     <div class="wrap">
       <p>AURA-Plan · 팀 AURA<br>이 페이지의 숫자(53/273건, 80%, 284시간, 1.4%, 36.7%, 31.6~41.9% 등)는 모두 앱 화면의 <b>합성 데이터 예시</b>이며 실제 공장의 성과가 아니에요. 실험은 실제 현장 순서를 바꾸지 않아요.</p>
-      <p>랜딩 시안 · 2026. 12.</p>
+      <p>2026. 12.</p>
     </div>
   </footer>
 </section>
