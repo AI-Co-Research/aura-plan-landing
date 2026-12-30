@@ -188,6 +188,7 @@ main { overflow-x:clip; } /* 들어오기 전 카드가 오른쪽으로 밀려 �
 .ci .ax { position:relative; height:26px; margin-top:10px; font-size:14px; color:var(--mute); font-weight:650; }
 .ci .ax span { position:absolute; transform:translateX(-50%); }
 .ci .ax span::before { content:""; position:absolute; left:50%; top:-8px; width:1px; height:6px; background:var(--edge); }
+.cond { display:block; margin:10px 0 0; font-size:14px; line-height:21px; color:var(--mute); }
 .how-read { display:flex; gap:10px; margin-top:12px; padding:14px 16px; border-radius:16px; background:var(--soft); font-size:15px; line-height:23px; color:var(--ink2); }
 .how-read svg { color:var(--acc); margin-top:2px; width:18px; height:18px; }
 .rcard .chips { margin-top:18px; }
@@ -243,7 +244,7 @@ footer p { max-width:760px; }
 }
 @media (max-width: 860px) {
   :root { --pad:20px; }
-  section { padding:72px 0; }
+  section { padding:56px 0; }
   .top .wrap { height:58px; gap:12px; }
   .top nav { display:none; }
   .top .btn { margin-left:auto; }
@@ -259,8 +260,7 @@ footer p { max-width:760px; }
   .bubble { top:auto; left:0; bottom:0; padding:8px 14px 8px 8px; }
   .bubble img { width:48px; height:48px; } .bubble b { font-size:15px; } .bubble span { font-size:13px; }
   .ask-float { display:none; }
-  .paths { grid-template-columns:1fr; margin-top:48px; gap:12px; }
-  .path { padding:20px; gap:14px; } .path b { font-size:18px; line-height:25px; } .path .ic { width:44px; height:44px; }
+  .paths { display:none; }
   .prob { grid-template-columns:1fr; gap:0; }
   .stats { margin-top:28px; gap:10px; }
   .stat { padding:20px; } .stat .n { font-size:38px; line-height:46px; } .stat .n small { font-size:18px; }
@@ -268,13 +268,13 @@ footer p { max-width:760px; }
   .stat.wide { flex-direction:column; align-items:flex-start; gap:4px; } .stat.wide .n { font-size:32px; line-height:40px; }
   .how, .res { grid-template-columns:1fr; gap:40px; margin-top:36px; }
   .how aside { position:static; }
-  .how aside .phone, .res .phone { width:280px; margin:0 auto; }
+  .how aside .phone { width:280px; margin:0 auto; }
   .st { grid-template-columns:36px 1fr; column-gap:12px; }
   .st .nd { width:36px; height:36px; font-size:14px; } .st:not(:last-child)::before { left:17px; top:36px; }
   .stc { padding:16px 18px; } .stc .t { font-size:17px; line-height:25px; } .stc .d { font-size:15px; line-height:23px; }
   .kv div { font-size:14px; }
   .js-motion .slide { transform:translateX(32px); }
-  .res .phone { order:2; }
+  .res figure { display:none; }
   .rcard { padding:24px 20px; }
   .huge b { font-size:76px; line-height:84px; } .huge span { font-size:22px; } .huge em { margin-left:0; width:100%; font-size:16px; }
   .ci .rl, .ci .rv { font-size:13px; }
@@ -336,7 +336,7 @@ footer p { max-width:760px; }
     <nav aria-label="페이지 안 이동">
       <a href="#problem">문제</a><a href="#how">작동 방식</a><a href="#result">결과 예시</a><a href="#trust">믿을 수 있는 이유</a><a href="#factory">공장 도입</a>
     </nav>
-    <a class="btn sm" href="#how">데모 보기</a>
+    <a class="btn sm" href="#factory">도입 안내</a>
   </div>
 </header>
 <p class="notice"><b>합성 데이터로 계산해요.</b> 이 페이지의 모든 숫자는 합성 데이터 예시이고, 실제 현장 작업 순서는 바뀌지 않아요.</p>
@@ -351,8 +351,7 @@ footer p { max-width:760px; }
       <h1 class="h1" id="hero-t" style="margin-top:14px">생산 일정,<br>에이전트에게<br>물어보세요</h1>
       <p class="lead">"주문이 몰리면 납기 빠른 순이 나을까?" 이렇게 물으면 아우라가 확인할 가설과 실험을 제안하고, 관리자가 승인하면 합성 데이터로 40번 돌려 보고, 결과가 기준을 확실히 넘는지 검증해서 알려 줘요.</p>
       <div class="btns">
-        <a class="btn go" href="#how">데모 보기 <svg class="i s" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
-        <a class="btn" href="#how">연구 소개</a>
+        <a class="btn go" href="#how">작동 방식 보기 <svg class="i s" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
       </div>
       <p class="meta">
         <span><svg class="i s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>합성 데이터만 써요</span>
@@ -390,7 +389,7 @@ footer p { max-width:760px; }
         <p class="ey">문제</p>
         <h2 class="h2" id="prob-t">주문 273건 중<br><span class="late">53건</span>이 납기를 넘겨요</h2>
         <p class="lead">순서를 바꾸면 나아질까요? 얼마나 나아질까요? 현장에서는 해 보기 전에는 알기 어렵고, 실제 순서를 바꿔 보는 건 위험해요.</p>
-        <p class="src"><svg class="i s" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 11v5M12 8v.1"/></svg>합성 데이터 예시 · 20일 계획 · 현장 순서 기준</p>
+        <p class="src"><svg class="i s" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 11v5M12 8v.1"/></svg>합성 데이터 예시 · 10일 계획 · 부하율 120% · 현장 순서 기준</p>
       </div>
       <ul class="pains">
         <li><svg class="i" viewBox="0 0 24 24"><path d="M12 8v4l3 2M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16"/></svg><span><b>어느 순서가 나은지</b> 감으로 고르기 쉬워요</span></li>
@@ -412,7 +411,7 @@ footer p { max-width:760px; }
       </div>
       <div class="stat wide">
         <p class="n" style="margin:0">1.4<small>%</small></p>
-        <p style="margin:0">납기 빠른 순으로 바꾸기만 하면 총 지연이 <b>21시간(1.4%)</b> 줄지만, <b>늦는 작업 수는 그대로</b>예요. 그래서 조건을 정해 제대로 실험해 봐야 해요.</p>
+        <p style="margin:0">납기 빠른 순으로 바꾸기만 하면 총 지연이 <b>21시간(1.4%)</b> 줄지만, <b>늦는 작업 수는 그대로</b>예요. 그래서 조건을 정해 제대로 실험해 봐야 해요.<small class="cond">부하율 120% · 보통 납기 · 10일 계획 · 주문 1묶음을 한 번 계산한 값</small></p>
       </div>
     </div>
   </div>
@@ -436,7 +435,7 @@ footer p { max-width:760px; }
         <li class="st gate slide" style="--i:2"><span class="nd"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px;stroke-width:2.2"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></span><div class="stc">
           <p class="t">관리자가 승인해요 <small>lee 님 · 관리자</small></p>
           <p class="who"><img src="assets/ask-still.webp" alt="" width="288" height="288" loading="lazy">작업자는 요청만, 승인은 관리자 이상만 할 수 있어요</p>
-          <dl class="kv"><div><dt>조건</dt><dd>주문 110% 몰림 · 빠듯한 납기</dd></div><div><dt>실행 횟수</dt><dd>순서 2 × 묶음 20 = 40회</dd></div><div><dt>채택 기준</dt><dd>총 지연 20% 이상 줄면</dd></div></dl></div></li>
+          <dl class="kv"><div><dt>조건</dt><dd>부하율 110% · 빡빡한 납기</dd></div><div><dt>실행 횟수</dt><dd>순서 2 × 묶음 20 = 40회</dd></div><div><dt>채택 기준</dt><dd>총 지연 20% 이상 줄면</dd></div></dl></div></li>
         <li class="st now slide" style="--i:3"><span class="nd">4</span><div class="stc">
           <p class="t" style="color:var(--acc)">40회 실행해요</p>
           <div class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -447,7 +446,7 @@ footer p { max-width:760px; }
       </ol>
       <aside>
         <figure>
-          <div class="phone"><img src="assets/s2b-running.png" width="780" height="1688" loading="lazy" alt="실험 실행 중 화면. 5단계 타임라인과 13/40회 진행 칸 (합성 데이터)"></div>
+          <div class="phone"><img src="assets/s2b-running.png" width="780" height="1688" loading="lazy" alt="실험 실행 중 화면. 5단계 타임라인과 12/40회 진행 칸 (합성 데이터)"></div>
           <figcaption>앱의 실험 화면<br>합성 데이터 예시</figcaption>
         </figure>
       </aside>
@@ -460,7 +459,7 @@ footer p { max-width:760px; }
   <div class="wrap">
     <p class="ey">결과 예시</p>
     <h2 class="h2" id="res-t">숫자 하나에도<br>근거가 따라와요</h2>
-    <p class="lead">판정을 한 문장으로 먼저 말하고, 그 숫자가 얼마나 믿을 만한지 막대와 근거 칩으로 보여 줘요.</p>
+    <p class="lead">판정을 한 문장으로 먼저 말하고, 믿을 만한 숫자인지 근거를 함께 보여 줘요.</p>
     <div class="res">
       <div class="card rcard">
         <div class="verdict"><span class="tag"><span class="dot"></span>채택</span><p>기준 20%보다 확실히 많이 줄었어요</p></div>
@@ -483,11 +482,12 @@ footer p { max-width:760px; }
           <span class="chip ok"><span class="n">3</span>다시 돌려도 같아요</span>
           <span class="chip term"><svg class="i s" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 11v5M12 8v.1"/></svg>95% 신뢰구간이란?</span>
         </div>
-        <p class="src" style="margin-top:20px"><svg class="i s" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 11v5M12 8v.1"/></svg>합성 데이터 예시 · 주문 110% 몰림 · 빠듯한 납기 · 20일 계획</p>
+        <p class="src" style="margin-top:20px"><svg class="i s" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 11v5M12 8v.1"/></svg>합성 데이터 예시 · 부하율 110% · 빡빡한 납기 · 20일 계획 · 주문 20묶음 평균</p>
+        <p class="cond">앞에서 본 1.4%는 주문 1묶음을 10일만 계산한 값이에요. 조건이 달라서 이 숫자와 바로 비교할 수 없어요.</p>
       </div>
       <figure>
-        <div class="phone"><img src="assets/s3-result.png" width="780" height="1688" loading="lazy" alt="실험 결과 화면. 채택, 총 납기 지연 36.7% 감소, 신뢰 막대와 근거 칩 (합성 데이터)"></div>
-        <figcaption>앱의 결과 화면<br>합성 데이터 예시</figcaption>
+        <div class="phone"><img src="assets/s4-record.png" width="780" height="1688" loading="lazy" alt="연구 기록 화면. 확인한 가설과 채택 판정, 실행 40회, 제약 위반 0건, 재현 확인 3/3 (합성 데이터)"></div>
+        <figcaption>결과마다 남는 연구 기록<br>합성 데이터 예시</figcaption>
       </figure>
     </div>
   </div>
@@ -527,7 +527,7 @@ footer p { max-width:760px; }
         <table>
           <thead><tr><th>시각</th><th>누가</th><th>조건</th><th>무엇을</th></tr></thead>
           <tbody>
-            <tr><td>19:34</td><td><b>kim</b> 님 · 작업자</td><td>주문 110% 몰림 · 빠듯한 납기</td><td>실험 1 승인 요청</td></tr>
+            <tr><td>19:34</td><td><b>kim</b> 님 · 작업자</td><td>부하율 110% · 빡빡한 납기</td><td>실험 1 승인 요청</td></tr>
             <tr><td>19:35</td><td><b>lee</b> 님 · 관리자</td><td>순서 2 × 묶음 20 = 40회</td><td>승인 · 5초 되돌리기 후 시작</td></tr>
           </tbody>
         </table>
@@ -582,7 +582,7 @@ footer p { max-width:760px; }
     <h2 class="h2" id="end-t">질문 하나로 시작해요</h2>
     <p class="lead">합성 데이터라서 마음껏 물어봐도 현장은 그대로예요.</p>
     <div class="btns">
-      <a class="btn go" href="#how">데모 보기</a>
+      <a class="btn go" href="#how">작동 방식 보기</a>
       <a class="btn" href="#factory">도입 안내</a>
     </div>
   </div>
